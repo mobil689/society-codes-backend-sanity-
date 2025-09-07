@@ -1,0 +1,476 @@
+[
+  {
+    "fields": [
+      {
+        "validation": [
+          {
+            "rules": [
+              {
+                "flag": "presence",
+                "constraint": "required"
+              }
+            ],
+            "level": "error"
+          }
+        ],
+        "name": "name",
+        "type": "string"
+      },
+      {
+        "validation": [
+          {
+            "rules": [
+              {
+                "flag": "presence",
+                "constraint": "required"
+              },
+              {
+                "flag": "min",
+                "constraint": 0
+              }
+            ],
+            "level": "error"
+          }
+        ],
+        "description": "A number to sort the members by (e.g., 1 for President, 2 for VP, etc.). Lower numbers appear first.",
+        "name": "order",
+        "type": "number"
+      },
+      {
+        "validation": [
+          {
+            "rules": [
+              {
+                "flag": "presence",
+                "constraint": "required"
+              }
+            ],
+            "level": "error"
+          }
+        ],
+        "name": "role",
+        "type": "string"
+      },
+      {
+        "options": {
+          "hotspot": true
+        },
+        "name": "image",
+        "type": "image",
+        "title": "Profile Image"
+      },
+      {
+        "validation": [
+          {
+            "rules": [
+              {
+                "flag": "uri",
+                "constraint": {
+                  "options": {
+                    "scheme": [
+                      "/^http$/",
+                      "/^https$/"
+                    ],
+                    "allowRelative": false,
+                    "relativeOnly": false,
+                    "allowCredentials": false
+                  }
+                }
+              }
+            ],
+            "level": "error"
+          }
+        ],
+        "name": "linkedin",
+        "type": "url",
+        "title": "LinkedIn URL"
+      },
+      {
+        "validation": [
+          {
+            "rules": [
+              {
+                "flag": "uri",
+                "constraint": {
+                  "options": {
+                    "scheme": [
+                      "/^http$/",
+                      "/^https$/"
+                    ],
+                    "allowRelative": false,
+                    "relativeOnly": false,
+                    "allowCredentials": false
+                  }
+                }
+              }
+            ],
+            "level": "error"
+          }
+        ],
+        "name": "instagram",
+        "type": "url",
+        "title": "Instagram URL"
+      },
+      {
+        "validation": [
+          {
+            "rules": [
+              {
+                "flag": "uri",
+                "constraint": {
+                  "options": {
+                    "scheme": [
+                      "/^http$/",
+                      "/^https$/"
+                    ],
+                    "allowRelative": false,
+                    "relativeOnly": false,
+                    "allowCredentials": false
+                  }
+                }
+              }
+            ],
+            "level": "error"
+          }
+        ],
+        "name": "pokemonImg",
+        "type": "url",
+        "title": "Pokemon Sprite URL"
+      },
+      {
+        "initialValue": false,
+        "name": "isCoreTeam",
+        "type": "boolean",
+        "title": "Part of Core Team?"
+      },
+      {
+        "initialValue": false,
+        "name": "isDepartmentHead",
+        "type": "boolean",
+        "title": "Is a Department Head/Sub-Head?"
+      },
+      {
+        "hidden": "conditional",
+        "name": "department",
+        "type": "string"
+      }
+    ],
+    "name": "teamMember",
+    "type": "document"
+  },
+  {
+    "fields": [
+      {
+        "validation": [
+          {
+            "rules": [
+              {
+                "flag": "presence",
+                "constraint": "required"
+              }
+            ],
+            "level": "error"
+          }
+        ],
+        "name": "title",
+        "type": "string"
+      },
+      {
+        "options": {
+          "hotspot": true
+        },
+        "validation": [
+          {
+            "rules": [
+              {
+                "flag": "presence",
+                "constraint": "required"
+              }
+            ],
+            "level": "error"
+          }
+        ],
+        "name": "image",
+        "type": "image"
+      },
+      {
+        "options": {
+          "list": [
+            {
+              "title": "Events",
+              "value": "events"
+            },
+            {
+              "title": "Team",
+              "value": "team"
+            },
+            {
+              "title": "Hackathons",
+              "value": "hackathons"
+            },
+            {
+              "title": "Workshops",
+              "value": "workshops"
+            },
+            {
+              "title": "Social",
+              "value": "social"
+            }
+          ],
+          "layout": "radio"
+        },
+        "validation": [
+          {
+            "rules": [
+              {
+                "flag": "valid",
+                "constraint": [
+                  "events",
+                  "team",
+                  "hackathons",
+                  "workshops",
+                  "social"
+                ]
+              },
+              {
+                "flag": "presence",
+                "constraint": "required"
+              }
+            ],
+            "level": "error"
+          }
+        ],
+        "name": "category",
+        "type": "string"
+      }
+    ],
+    "name": "galleryImage",
+    "type": "document"
+  },
+  {
+    "fields": [
+      {
+        "readOnly": true,
+        "name": "name",
+        "type": "string"
+      },
+      {
+        "readOnly": true,
+        "name": "email",
+        "type": "email"
+      },
+      {
+        "readOnly": true,
+        "name": "studentId",
+        "type": "string",
+        "title": "Student ID"
+      },
+      {
+        "readOnly": true,
+        "name": "yearOfStudy",
+        "type": "number",
+        "title": "Year of Study"
+      },
+      {
+        "readOnly": true,
+        "name": "reasonToJoin",
+        "type": "text",
+        "title": "Reason to Join"
+      },
+      {
+        "options": {
+          "list": [
+            {
+              "title": "Pending",
+              "value": "pending"
+            },
+            {
+              "title": "Interviewing",
+              "value": "interviewing"
+            },
+            {
+              "title": "Accepted",
+              "value": "accepted"
+            },
+            {
+              "title": "Rejected",
+              "value": "rejected"
+            }
+          ]
+        },
+        "initialValue": "pending",
+        "name": "status",
+        "type": "string"
+      }
+    ],
+    "name": "applicant",
+    "type": "document"
+  },
+  {
+    "fields": [
+      {
+        "validation": [
+          {
+            "rules": [
+              {
+                "flag": "presence",
+                "constraint": "required"
+              }
+            ],
+            "level": "error"
+          }
+        ],
+        "description": "The main title of the event.",
+        "name": "title",
+        "type": "string"
+      },
+      {
+        "options": {
+          "dateFormat": "MMM DD, YYYY"
+        },
+        "validation": [
+          {
+            "rules": [
+              {
+                "flag": "presence",
+                "constraint": "required"
+              }
+            ],
+            "level": "error"
+          }
+        ],
+        "description": "The date of the event.",
+        "name": "date",
+        "type": "date"
+      },
+      {
+        "validation": [
+          {
+            "rules": [
+              {
+                "flag": "presence",
+                "constraint": "required"
+              }
+            ],
+            "level": "error"
+          }
+        ],
+        "description": "A short description of what the event is about.",
+        "name": "description",
+        "type": "text"
+      },
+      {
+        "description": "Where the event will be held (e.g., Main Auditorium).",
+        "name": "location",
+        "type": "string"
+      },
+      {
+        "options": {
+          "list": [
+            {
+              "title": "Tech",
+              "value": "tech"
+            },
+            {
+              "title": "Design",
+              "value": "design"
+            },
+            {
+              "title": "Business",
+              "value": "business"
+            },
+            {
+              "title": "Social",
+              "value": "social"
+            },
+            {
+              "title": "Workshop",
+              "value": "workshop"
+            }
+          ],
+          "layout": "radio"
+        },
+        "validation": [
+          {
+            "rules": [
+              {
+                "flag": "valid",
+                "constraint": [
+                  "tech",
+                  "design",
+                  "business",
+                  "social",
+                  "workshop"
+                ]
+              },
+              {
+                "flag": "presence",
+                "constraint": "required"
+              }
+            ],
+            "level": "error"
+          }
+        ],
+        "description": "A category tag for the event.",
+        "name": "tag",
+        "type": "string"
+      },
+      {
+        "validation": [
+          {
+            "rules": [
+              {
+                "flag": "presence",
+                "constraint": "required"
+              },
+              {
+                "flag": "min",
+                "constraint": 0
+              }
+            ],
+            "level": "error"
+          }
+        ],
+        "description": "A number to sort the events. Lower numbers appear first on the timeline.",
+        "name": "order",
+        "type": "number"
+      },
+      {
+        "validation": [
+          {
+            "rules": [
+              {
+                "flag": "presence",
+                "constraint": "required"
+              }
+            ],
+            "level": "error"
+          }
+        ],
+        "description": "The horizontal position in pixels from the left of the timeline (e.g., 200).",
+        "name": "positionX",
+        "type": "number",
+        "title": "Horizontal Position (left)"
+      },
+      {
+        "validation": [
+          {
+            "rules": [
+              {
+                "flag": "presence",
+                "constraint": "required"
+              }
+            ],
+            "level": "error"
+          }
+        ],
+        "description": "The vertical position in pixels from the top of the timeline (e.g., 220).",
+        "name": "positionY",
+        "type": "number",
+        "title": "Vertical Position (top)"
+      }
+    ],
+    "name": "event",
+    "type": "document"
+  }
+]
